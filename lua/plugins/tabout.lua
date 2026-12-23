@@ -1,43 +1,50 @@
 return {
-    {
-        "abecodes/tabout.nvim",
-        lazy = false,
-        config = function()
-            require("tabout").setup({
-                tabkey = "<Tab>", -- key to trigger tabout, set to an empty string to disable
-                backwards_tabkey = "<S-Tab>", -- key to trigger backwards tabout, set to an empty string to disable
-                act_as_tab = true, -- shift content if tab out is not possible
-                act_as_shift_tab = false, -- reverse shift content if tab out is not possible (if your keyboard/terminal supports <S-Tab>)
-                default_tab = "<C-t>", -- shift default action (only at the beginning of a line, otherwise <TAB> is used)
-                default_shift_tab = "<C-d>", -- reverse shift default action,
-                enable_backwards = true, -- well ...
-                completion = false, -- if the tabkey is used in a completion pum
-                tabouts = {
-                    { open = "'", close = "'" },
-                    { open = '"', close = '"' },
-                    { open = "`", close = "`" },
-                    { open = "(", close = ")" },
-                    { open = "[", close = "]" },
-                    { open = "{", close = "}" },
-                },
-                ignore_beginning = true, --[[ if the cursor is at the beginning of a filled element it will rather tab out than shift the content ]]
-                exclude = {}, -- tabout will ignore these filetypes
-            })
-        end,
-        dependencies = { -- These are optional
-            "nvim-treesitter/nvim-treesitter",
-            "L3MON4D3/LuaSnip",
-            "hrsh7th/nvim-cmp",
-        },
-        opt = true, -- Set this to true if the plugin is optional
-        event = "InsertCharPre", -- Set the event to 'InsertCharPre' for better compatibility
-        priority = 1000,
+  {
+    "abecodes/tabout.nvim",
+    event = "InsertCharPre",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
     },
-    {
-        "L3MON4D3/LuaSnip",
-        keys = function()
-            -- Disable default tab keybinding in LuaSnip
-            return {}
-        end,
+    opts = {
+      -- Let blink.cmp own <Tab> / <S-Tab> so snippets and Copilot stay intact
+      tabkey = "",
+      backwards_tabkey = "",
+      act_as_tab = false,
+      act_as_shift_tab = false,
+      enable_backwards = true,
+      completion = false,
+      tabouts = {
+        { open = "'", close = "'" },
+        { open = '"', close = '"' },
+        { open = "`", close = "`" },
+        { open = "(", close = ")" },
+        { open = "[", close = "]" },
+        { open = "{", close = "}" },
+      },
+      ignore_beginning = true,
+      exclude = {},
     },
+  },
+  {
+    "saghen/blink.cmp",
+    optional = true,
+    opts = function(_, opts)
+      opts.keymap = opts.keymap or {}
+      opts.keymap["<Tab>"] = {
+        LazyVim.cmp.map({ "snippet_forward", "ai_nes", "ai_accept" }),
+        function()
+          if not package.loaded["tabout"] then
+            return
+          end
+          local before = vim.api.nvim_win_get_cursor(0)
+          require("tabout").tabout()
+          local after = vim.api.nvim_win_get_cursor(0)
+          if before[1] ~= after[1] or before[2] ~= after[2] then
+            return true
+          end
+        end,
+        "fallback",
+      }
+    end,
+  },
 }

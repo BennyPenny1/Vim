@@ -1,33 +1,39 @@
 return {
+  {
     "seblyng/roslyn.nvim",
-    ft = { "cs", "razor" },
+    ft = { "cs", "razor", "cshtml" },
+    ---@module 'roslyn.config'
+    ---@type RoslynNvimConfig
     opts = {
-        filewatching = "roslyn",
-        broad_search = true,
+      -- Let Roslyn manage file watching instead of Neovim libuv watching large bin/obj/Library trees on Windows
+      filewatching = "roslyn",
+      -- Avoid recursive upward/downward scanning on every open; use `:Roslyn target` when switching solutions
+      broad_search = false,
+      lock_target = false,
     },
-    config = function(_, opts)
-        require("roslyn").setup(opts)
-
-        vim.api.nvim_create_autocmd("LspAttach", {
-            callback = function(args)
-                local client = vim.lsp.get_client_by_id(args.data.client_id)
-                if not client or client.name ~= "roslyn" then
-                    return
-                end
-                if vim.bo[args.buf].filetype ~= "razor" then
-                    return
-                end
-
-                --client.server_capabilities.documentHighlightProvider = nil
-                --client.server_capabilities.semanticTokensProvider = nil
-                --client.server_capabilities.diagnosticProvider = nil
-                client.server_capabilities.foldingRangeProvider = nil
-                --client.server_capabilities.documentSymbolProvider = nil
-                --client.server_capabilities.completionProvider = nil
-                client.server_capabilities.signatureHelpProvider = nil
-                --client.server_capabilities.codeActionProvider = nil
-                --client.server_capabilities.inlayHintProvider = nil
-            end,
-        })
+    init = function()
+      vim.lsp.config("roslyn", {
+        settings = {
+          ["csharp|background_analysis"] = {
+            -- "openFiles" avoids continuous full-solution analysis freezes on multi-target / Unity / Blazor solutions
+            dotnet_analyzer_diagnostics_scope = "openFiles",
+            dotnet_compiler_diagnostics_scope = "openFiles",
+          },
+          ["csharp|code_lens"] = {
+            dotnet_enable_references_code_lens = true,
+          },
+          ["csharp|completion"] = {
+            dotnet_show_completion_items_from_unimported_namespaces = true,
+            dotnet_show_name_completion_suggestions = true,
+          },
+          ["csharp|formatting"] = {
+            dotnet_organize_imports_on_format = true,
+          },
+          ["csharp|symbol_search"] = {
+            dotnet_search_reference_assemblies = true,
+          },
+        },
+      })
     end,
+  },
 }
