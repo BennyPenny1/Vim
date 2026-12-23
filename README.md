@@ -122,21 +122,3 @@ git clone https://github.com/BennyPenny1/Vim.git ~/.config/nvim
    ```
 
 > **C# Multi-Solution Tip:** Use `:Roslyn target` inside a C# buffer whenever you want to switch which `.sln` / `.csproj` Roslyn attaches to.
-
----
-
-## Keymap Overview (`<leader>` = `Space`)
-
-| Prefix | Group | Keybindings |
-|---|---|---|
-| `<leader>f` | **Find** | `ff` files, `fa` actions/commands, `fc` classes/types, `fC` config files, `fr` recent files |
-| `<leader>s` | **Search** | `ss` smart search everywhere, `sS` workspace symbols, `sg` / `<leader>/` grep project, `sr` replace in file, `sR` replace in project |
-| `<leader>w` | **Windows** | `wv` vsplit, `wh` hsplit, `wu` close window, `wp` previous split, `wf` zoom/focus toggle, `<C-h/j/k/l>` move between splits |
-| `<leader>c` | **Code** | `ca` code actions, `cf` format buffer, `cr` rename (`inc-rename`), `co` organize imports, `cd` line diagnostics |
-| `<leader>g` | **Git** | `gg` Lazygit (root), `gc` commit (Lazygit), `gl` log, `gb` branches, `gd` diff, `gs` status, `gp` pull, `gf` fetch, `gP` push |
-| `<leader>h` | **Harpoon** | `ha` add file, `ht` toggle menu, `h1`–`h0` replace slot 1–10, `<leader>1`–`0` jump to slot 1–10 |
-| `<leader>m` | **Multicursor** | `mc`/`mC` cursor below/above, `mn`/`mN` next/prev match, `mp` skip/remove, `ma` all matches, `ml`/`mL` (visual) per line, `mx` / `<Esc>` clear |
-| `<leader>t` | **Terminal** | `tt` root terminal, `tT` cwd terminal, `<C-/>` quick toggle |
-| `<leader>d` | **Debug** | `db` toggle breakpoint, `dB` conditional breakpoint, `dc` continue, `di`/`do`/`dO` step in/out/over, `dt` terminate, `du` DAP UI |
-| `<leader>b` | **Buffers** | `bd` delete buffer, `bo` delete other buffers, `<S-h>` / `<S-l>` prev/next buffer |
-| **Core** | **General** | `gd` def, `gr` refs, `gI` impl, `gy` type def, `]d`/`[d` diagnostics, `<leader>e` explorer, `<leader>o`/`O` newline, `jk` Esc, `ys`/`cs`/`ds` surround, `gc`/`gcc` comment, `s`/`S` flash |
